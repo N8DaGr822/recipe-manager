@@ -1,0 +1,176 @@
+.planner-container {
+  padding: 24px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.planner-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+
+  h1 { margin: 0; }
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-label {
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 160px;
+  text-align: center;
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: 90px repeat(7, 1fr);
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.grid-cell {
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 8px;
+  min-height: 80px;
+
+  &:last-child { border-right: none; }
+}
+
+.header-cell {
+  background: #f5f5f5;
+  font-weight: 600;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-header {
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.meal-type-label {
+  background: #fafafa;
+  font-weight: 500;
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 12px;
+  color: rgba(0,0,0,0.6);
+}
+
+.meal-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 80px;
+}
+
+.meal-chip {
+  background: #e3f2fd;
+  border-radius: 4px;
+  padding: 2px 4px 2px 8px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .remove-btn {
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    mat-icon { font-size: 14px; }
+  }
+}
+
+.add-btn {
+  width: 28px;
+  height: 28px;
+  opacity: 0.4;
+
+  &:hover { opacity: 1; }
+}
+
+.add-recipe-panel {
+  position: relative;
+  z-index: 10;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.recipe-search {
+  width: 100%;
+  font-size: 12px;
+}
+
+.recipe-options {
+  max-height: 160px;
+  overflow-y: auto;
+
+  button {
+    font-size: 12px;
+    line-height: 32px;
+    height: 32px;
+    width: 100%;
+  }
+}
+
+.no-recipes {
+  font-size: 12px;
+  color: rgba(0,0,0,0.4);
+  padding: 8px;
+  text-align: center;
+}
+
+.calories-label {
+  background: #fff3e0;
+  font-weight: 600;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px !important;
+  color: #e65100;
+  padding: 6px 8px;
+  border-bottom: none;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #e65100;
+  }
+}
+
+.calories-cell {
+  background: #fff3e0;
+  min-height: 40px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: none;
+}
+
+.calories-total {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e65100;
+}
+
+.calories-empty {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.25);
+}

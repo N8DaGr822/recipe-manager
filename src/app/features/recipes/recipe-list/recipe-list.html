@@ -1,0 +1,94 @@
+<div class="list-container">
+  <div class="list-header">
+    <h1>My Recipes</h1>
+    <div class="header-actions">
+      <button mat-stroked-button (click)="openSampleRecipes()">
+        <mat-icon>auto_awesome</mat-icon> Browse Sample Recipes
+      </button>
+      <a mat-raised-button color="primary" routerLink="/recipes/new">
+        <mat-icon>add</mat-icon> New Recipe
+      </a>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search recipes or ingredients</mat-label>
+      <input matInput [formControl]="searchControl" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Category</mat-label>
+      <mat-select [formControl]="categoryControl">
+        <mat-option value="">All</mat-option>
+        @for (cat of categories; track cat) {
+          <mat-option [value]="cat">{{ cat }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (searchControl.value || categoryControl.value) {
+      <button mat-button (click)="clearFilters()">
+        <mat-icon>clear</mat-icon> Clear
+      </button>
+    }
+  </div>
+
+  <!-- Recipe Grid -->
+  @if (recipes.length === 0) {
+    <div class="empty-state">
+      <mat-icon>restaurant_menu</mat-icon>
+      @if (searchControl.value || categoryControl.value) {
+        <p>No recipes match your search.</p>
+        <button mat-button (click)="clearFilters()">Clear filters</button>
+      } @else {
+        <p>You have no recipes yet.</p>
+        <div class="empty-actions">
+          <button mat-raised-button color="primary" (click)="openSampleRecipes()">
+            <mat-icon>auto_awesome</mat-icon> Browse Sample Recipes
+          </button>
+          <a mat-stroked-button routerLink="/recipes/new">
+            <mat-icon>add</mat-icon> Create Your Own
+          </a>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="recipe-grid">
+      @for (recipe of recipes; track recipe.id) {
+        <mat-card class="recipe-card">
+          <mat-card-header>
+            <mat-card-title>{{ recipe.title }}</mat-card-title>
+            <mat-card-subtitle>
+              <mat-chip-set>
+                <mat-chip>{{ recipe.category }}</mat-chip>
+              </mat-chip-set>
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="description">{{ recipe.description }}</p>
+            <div class="meta">
+              <span><mat-icon inline>schedule</mat-icon> {{ totalTime(recipe) }} min</span>
+              <span><mat-icon inline>people</mat-icon> {{ recipe.servings }} servings</span>
+              <span><mat-icon inline>kitchen</mat-icon> {{ recipe.ingredients.length }} ingredients</span>
+              @if (recipe.caloriesPerServing) {
+                <span class="calories"><mat-icon inline>local_fire_department</mat-icon> {{ recipe.caloriesPerServing }} kcal</span>
+              }
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <a mat-button color="primary" [routerLink]="['/recipes', recipe.id]">View</a>
+            <a mat-button [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
+            <button mat-icon-button color="warn" (click)="delete(recipe.id)" matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

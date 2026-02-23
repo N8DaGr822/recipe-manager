@@ -1,0 +1,85 @@
+@if (recipe) {
+  <div class="detail-container">
+    <div class="detail-header">
+      <button mat-icon-button routerLink="/recipes" matTooltip="Back">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ recipe.title }}</h1>
+      <div class="actions">
+        <a mat-stroked-button [routerLink]="['/recipes', recipe.id, 'edit']">
+          <mat-icon>edit</mat-icon> Edit
+        </a>
+        <button mat-stroked-button color="warn" (click)="delete()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <!-- Meta card -->
+      <mat-card class="meta-card">
+        <mat-card-content>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <mat-icon>label</mat-icon>
+              <span>{{ recipe.category }}</span>
+            </div>
+            <div class="meta-item">
+              <mat-icon>schedule</mat-icon>
+              <span>Prep: {{ recipe.prepTimeMinutes }} min</span>
+            </div>
+            <div class="meta-item">
+              <mat-icon>local_fire_department</mat-icon>
+              <span>Cook: {{ recipe.cookTimeMinutes }} min</span>
+            </div>
+            <div class="meta-item">
+              <mat-icon>timer</mat-icon>
+              <span>Total: {{ totalTime() }} min</span>
+            </div>
+            <div class="meta-item">
+              <mat-icon>people</mat-icon>
+              <span>Serves {{ recipe.servings }}</span>
+            </div>
+            @if (recipe.caloriesPerServing) {
+              <div class="meta-item calories-item">
+                <mat-icon>local_fire_department</mat-icon>
+                <span>{{ recipe.caloriesPerServing }} kcal / serving</span>
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <p class="description">{{ recipe.description }}</p>
+
+      <div class="sections">
+        <!-- Ingredients -->
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Ingredients</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <mat-list>
+              @for (ing of recipe.ingredients; track ing.id) {
+                <mat-list-item>
+                  <mat-icon matListItemIcon>fiber_manual_record</mat-icon>
+                  <span matListItemTitle>{{ ing.quantity }} {{ ing.unit }} {{ ing.name }}</span>
+                </mat-list-item>
+              }
+            </mat-list>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Instructions -->
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Instructions</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="instructions">{{ recipe.instructions }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+}

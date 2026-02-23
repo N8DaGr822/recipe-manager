@@ -1,0 +1,77 @@
+<div class="planner-container">
+  <div class="planner-header">
+    <h1>Meal Planner</h1>
+    <div class="week-nav">
+      <button mat-icon-button (click)="prevWeek()"><mat-icon>chevron_left</mat-icon></button>
+      <span class="week-label">Week of {{ formatDate(weekDates[0]) }}</span>
+      <button mat-icon-button (click)="nextWeek()"><mat-icon>chevron_right</mat-icon></button>
+    </div>
+  </div>
+
+  <div class="planner-grid">
+    <!-- Header row -->
+    <div class="grid-cell header-cell"></div>
+    @for (date of weekDates; track date; let i = $index) {
+      <div class="grid-cell header-cell day-header">
+        <strong>{{ dayNames[i] }}</strong>
+        <small>{{ formatDate(date) }}</small>
+      </div>
+    }
+
+    <!-- Meal type rows -->
+    @for (mealType of mealTypes; track mealType) {
+      <div class="grid-cell meal-type-label">{{ mealType }}</div>
+      @for (date of weekDates; track date) {
+        <div class="grid-cell meal-cell">
+          @for (entry of getMealsForSlot(date, mealType); track entry.id) {
+            <div class="meal-chip">
+              <span>{{ getRecipeName(entry.recipeId) }}</span>
+              <button mat-icon-button class="remove-btn" (click)="removeMeal(date, entry.id)">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          }
+
+          @if (addingFor?.date === date && addingFor?.mealType === mealType) {
+            <div class="add-recipe-panel">
+              <mat-form-field appearance="outline" class="recipe-search">
+                <mat-label>Search</mat-label>
+                <input matInput [formControl]="recipeControl" autofocus />
+              </mat-form-field>
+              <div class="recipe-options">
+                @for (r of filteredRecipes; track r.id) {
+                  <button mat-menu-item (click)="addMeal(r)">{{ r.title }}</button>
+                }
+                @if (filteredRecipes.length === 0) {
+                  <p class="no-recipes">No recipes found</p>
+                }
+              </div>
+              <button mat-button (click)="cancelAdding()">Cancel</button>
+            </div>
+          } @else {
+            <button mat-icon-button class="add-btn" (click)="startAdding(date, mealType)" matTooltip="Add meal">
+              <mat-icon>add</mat-icon>
+            </button>
+          }
+        </div>
+      }
+    }
+
+    <!-- Daily calories row -->
+    @if (hasAnyCalories()) {
+      <div class="grid-cell calories-label">
+        <mat-icon>local_fire_department</mat-icon>
+        <span>Calories</span>
+      </div>
+      @for (date of weekDates; track date) {
+        <div class="grid-cell calories-cell">
+          @if (getDayCalories(date) > 0) {
+            <span class="calories-total">{{ getDayCalories(date) }} kcal</span>
+          } @else {
+            <span class="calories-empty">—</span>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>
